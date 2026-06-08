@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coğrafya V1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🌍</div>
+        <div>
+          <h1>COĞRAFYA</h1>
+          <p>Öğrenim Uygulaması • V1 Demo</p>
+        </div>
+      </div>
+
+      <div class="selectors">
+        <label>
+          Sınav Seçimi:
+          <select id="examSelect">
+            <option selected>KPSS Ön Lisans</option>
+            <option>KPSS Lisans</option>
+            <option>LGS</option>
+            <option>YKS</option>
+          </select>
+        </label>
+
+        <label>
+          Konu:
+          <select id="topicSelect">
+            <option selected>İklim</option>
+            <option>Yer Şekilleri</option>
+            <option>Tarım</option>
+            <option>Sanayi</option>
+            <option>Enerji</option>
+            <option>Nüfus</option>
+            <option>Ulaşım</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="premium" onclick="alert('Premium yakında aktif olacak.')">👑 Premium’a Geç</button>
+    </header>
+
+    <main class="main">
+      <aside class="sidebar">
+        <button class="nav active" data-topic="İklim">🌧<span>İklim</span></button>
+        <button class="nav" data-topic="Yer Şekilleri">⛰<span>Yer Şekilleri</span></button>
+        <button class="nav" data-topic="Tarım">🌾<span>Tarım</span></button>
+        <button class="nav" data-topic="Sanayi">🏭<span>Sanayi</span></button>
+        <button class="nav" data-topic="Enerji">⚡<span>Enerji</span></button>
+        <button class="nav" data-topic="Nüfus">👥<span>Nüfus</span></button>
+        <button class="nav" data-topic="Ulaşım">🛣<span>Ulaşım</span></button>
+        <button class="nav" id="quizBtn">❓<span>Soru Çöz</span></button>
+      </aside>
+
+      <section class="mapArea">
+        <div class="turkeyMap">
+          <svg id="turkeySvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <g id="mapGroup">
+              <rect x="-300" y="-240" width="1600" height="1040" fill="transparent"></rect>
+
+              <text class="seaSvg blackseaSvg" x="560" y="55">KARADENİZ</text>
+              <text class="seaSvg marmaraSvg" x="180" y="190">MARMARA DENİZİ</text>
+              <text class="seaSvg adalarSvg" x="70" y="350" transform="rotate(-68 70 350)">ADALAR DENİZİ</text>
+              <text class="seaSvg medSvg" x="485" y="520">AKDENİZ</text>
+
+
+              <g id="climateLayer">
+                <!-- Karadeniz iklim kuşağı: kıyı boyunca dar ve nemli yeşil kuşak -->
+                <path class="climateZone climate-karadeniz" data-climate="karadeniz"
+                  d="M128,126
+                     C190,100 260,96 336,108
+                     C418,120 488,104 570,96
+                     C660,86 735,94 820,116
+                     C868,129 901,147 927,169
+                     L906,204
+                     C828,185 760,175 690,178
+                     C600,181 520,190 438,180
+                     C348,169 274,161 202,174
+                     C164,181 134,181 105,172
+                     Z" />
+
+                <!-- Marmara geçiş alanı: denizellik + karasallık geçişi -->
+                <path class="climateZone climate-marmara" data-climate="marmara"
+                  d="M82,158
+                     C120,136 176,133 222,148
+                     C263,162 295,184 315,214
+                     C278,238 225,244 174,235
+                     C123,226 82,204 60,178
+                     Z" />
+
+                <!-- Akdeniz / Adalar Denizi iklim kuşağı: kıyı hattı ve güneybatı-güney kıyıları -->
+                <path class="climateZone climate-akdeniz" data-climate="akdeniz"
+                  d="M76,362
+                     C138,329 212,319 290,330
+                     C365,341 410,381 482,394
+                     C565,410 643,398 725,383
+                     C792,370 842,382 883,418
+                     L840,462
+                     C774,438 708,431 632,444
+                     C544,459 462,452 380,430
+                     C294,407 212,390 132,404
+                     C92,411 64,400 48,382
+                     Z" />
+
+                <!-- İç ve Güneydoğu karasal alan: bozkır ve yıllık sıcaklık farkı -->
+                <path class="climateZone climate-karasal" data-climate="karasal"
+                  d="M210,216
+                     C292,185 370,195 452,213
+                     C536,231 602,222 678,210
+                     C754,198 822,214 874,256
+                     C840,314 780,356 704,373
+                     C622,392 540,383 458,362
+                     C374,341 300,331 220,342
+                     C174,348 142,334 130,300
+                     C118,266 152,238 210,216
+                     Z" />
+
+                <!-- Doğu Anadolu sert karasal: yüksek ve uzun kışlı alan -->
+                <path class="climateZone climate-sert" data-climate="sert"
+                  d="M680,175
+                     C760,154 838,166 910,208
+                     C955,235 974,281 956,328
+                     C936,382 884,414 824,421
+                     C760,428 714,400 686,352
+                     C656,300 642,235 680,175
+                     Z" />
+
+                <!-- Kıyı-iç geçiş yumuşatma alanları: il sınırına birebir bağlanmayan geçiş algısı -->
+                <path class="climateZone climate-transition" data-climate="gecis"
+                  d="M250,176
+                     C356,168 460,196 566,188
+                     C628,184 690,181 752,190
+                     C720,214 666,229 604,232
+                     C510,236 420,218 326,208
+                     C282,203 250,194 226,182
+                     Z" />
+
+                <path class="climateZone climate-transition" data-climate="gecis"
+                  d="M314,336
+                     C410,354 500,391 604,383
+                     C660,379 708,368 752,354
+                     C718,386 650,411 570,416
+                     C480,422 390,393 306,366
+                     Z" />
+              </g>
+
+              <g id="provinceLayer" filter="url(#softShadow)"></g>
+              <g id="selectedCityLayer"></g>
+
+              <g id="compassSvg" transform="translate(92 455)">
+                <circle cx="0" cy="0" r="48" class="compassCircle"></circle>
+                <text x="0" y="-30" class="compassText">N</text>
+                <text x="0" y="5" class="compassRoseSvg">✦</text>
+                <text x="0" y="36" class="compassText">S</text>
+              </g>
+            </g>
+          </svg>
+
+
+          <div class="climateLegend">
+            <strong>İklim Katmanı</strong>
+            <span><i class="legendDot dotKaradeniz"></i>Karadeniz</span>
+            <span><i class="legendDot dotAkdeniz"></i>Akdeniz</span>
+            <span><i class="legendDot dotKarasal"></i>Karasal</span>
+            <span><i class="legendDot dotSert"></i>Sert Karasal</span>
+            <span><i class="legendDot dotMarmara"></i>Geçiş</span>
+          </div>
+
+          <div class="mapBadge">
+            <strong>Türkiye İl Haritası</strong>
+            <span>Yakınlaştır, döndür, sürükle</span>
+          </div>
+
+          <div class="zoom">
+            <button id="zoomOutBtn">−</button>
+            <button id="zoomInBtn">+</button>
+            <button id="rotateLeftBtn">↺</button>
+            <button id="rotateRightBtn">↻</button>
+            <button id="resetMapBtn">⌖</button>
+          </div>
+
+          <div class="hint">İki parmakla büyüt / döndür; şehir adına dokununca isim görünür</div>
+        </div>
+
+        <div class="bottomCards">
+          <button>🌦 İklim Tipleri</button>
+          <button>🌡 Sıcaklık</button>
+          <button>🌧 Yağış</button>
+          <button>💨 Rüzgarlar</button>
+          <button>🌊 Denizellik - Karasallık</button>
+          <button>🏔 Bakı Etkisi</button>
+          <button>⛰ Yükselti Etkisi</button>
+        </div>
+      </section>
+
+      <aside class="infoPanel">
+        <button class="close" onclick="alert('V1 demoda panel sabit açık kalır.')">×</button>
+        <div class="photo" id="cardPhoto">🌧🌲⛰</div>
+        <h2 id="cardTitle">Karadeniz İklimi</h2>
+        <h3>Özellikleri</h3>
+        <ul id="features"></ul>
+        <h3>Görüldüğü Yerler</h3>
+        <p id="places"></p>
+
+        <div class="notes">
+          <strong>Notlarım</strong>
+          <textarea placeholder="Not almak için buraya yazın..."></textarea>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
